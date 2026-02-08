@@ -2,1341 +2,603 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#1a1a1a">
-    <title>One-Tap Workout Dashboard</title>
-    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIk9uZS1UYXAgV29ya291dCBEYXNoYm9hcmQiLAogICJzaG9ydF9uYW1lIjogIldvcmtvdXQiLAogICJkZXNjcmlwdGlvbiI6ICJOZXRmbGl4IGZvciB3b3Jrb3V0cyAtIE9wZW4sIFRhcCwgVHJhaW4iLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzFhMWExYSIsCiAgInRoZW1lX2NvbG9yIjogIiMxYTFhMWEiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSFpwWlhkQ2IzZzlJakFnTUNBeE9USWdNVGt5SWo0OGNtVmpkQ0IzYVdSMGFEMGlNVGt5SWlCb1pXbG5hSFE5SWpFNU1pSWdabWxzYkQwaUl6SkJPRFkwUmlJdlBqeDBaWGgwSUhnOUlqazJJaUI1UFNJeE1EQWlJR1pwYkd3OUlpTm1abVptWm1ZaUlHWnZiblF0YzJsNlpUMGlOalFpSUhSbGVIUXRZVzVqYUc5eVBTSnRhV1JrYkdVaVBsZDhQQzkwWlhoMFBqd3ZjM1puUGc9PSIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQTFNVElnTlRFeUlqNDhjbVZqZENCM2FXUjBhRDBpTlRFeUlpQm9aV2xuYUhROUlqVXhNaUlnWm1sc2JEMGlJekpCT0RZMFJpSXZQangwWlhoMElIZzlJakkxTmlJZ2VUMGlNalkySWlCbWFXeHNQU0lqWm1abVptWm1JaUJtYjI1MExYTnBlbVU5SWpFM05pSWdkR1Y0ZEMxaGJtTm9iM0k5SW0xcFpHUnNaU0krVjN3OEwzUmxlSFErUEM5emRtYytJQT09IiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIgogICAgfQogIF0KfQ==">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SetStreak - Track workouts. Build streaks. Flex progress.</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
+        
         :root {
-            --bg-primary: #0a0a0a;
-            --bg-secondary: #141414;
-            --bg-card: rgba(30, 30, 30, 0.6);
-            --text-primary: #ffffff;
-            --text-secondary: #a0a0a0;
-            --accent: #00ff88;
-            --accent-glow: rgba(0, 255, 136, 0.3);
-            --accent-hover: #00cc6e;
-            --border: rgba(255, 255, 255, 0.08);
-            --success: #00ff88;
-            --warning: #ffb800;
-            --gradient-1: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
-            --gradient-2: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 100, 255, 0.1) 100%);
+            --primary: #8B7E9E;
+            --primary-dark: #6d5f7e;
+            --primary-light: #a599b8;
+            --accent: #9d8fb3;
+            --background: #f5f3f7;
+            --surface: #ffffff;
+            --text-primary: #2d2834;
+            --text-secondary: #6d5f7e;
+            --border: #d4cede;
+            --success: #7e9e8b;
+            --danger: #9e7e8b;
         }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% {
-                box-shadow: 0 0 20px var(--accent-glow);
-            }
-            50% {
-                box-shadow: 0 0 40px var(--accent-glow);
-            }
-        }
-
-        @keyframes shimmer {
-            0% {
-                background-position: -1000px 0;
-            }
-            100% {
-                background-position: 1000px 0;
-            }
-        }
-
+        
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--bg-primary);
-            background-image: 
-                radial-gradient(circle at 20% 50%, rgba(0, 255, 136, 0.03) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(0, 100, 255, 0.03) 0%, transparent 50%);
-            background-attachment: fixed;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f3f7 0%, #e8e4ec 100%);
+            min-height: 100vh;
+            padding: 20px;
             color: var(--text-primary);
-            line-height: 1.6;
-            padding-bottom: 80px;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
         }
-
-        .header {
-            background: rgba(20, 20, 20, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding: 32px 20px;
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .app-header {
             text-align: center;
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            animation: fadeInUp 0.6s ease-out;
+            margin-bottom: 30px;
+            padding: 20px;
         }
 
-        .header h1 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 42px;
-            letter-spacing: 2px;
+        .app-header h1 {
+            font-size: 2.5rem;
             margin-bottom: 8px;
-            background: linear-gradient(135deg, #ffffff 0%, var(--accent) 100%);
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
-        .header p {
+        .tagline {
             color: var(--text-secondary);
-            font-size: 14px;
-            font-weight: 300;
+            font-size: 1rem;
+            font-weight: 400;
             letter-spacing: 0.5px;
+        }
+        
+        .streak-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            padding: 30px 20px;
+            box-shadow: 0 4px 16px rgba(139, 126, 158, 0.3);
         }
 
         .streak-display {
-            background: var(--bg-card);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            margin: 24px 20px;
-            padding: 32px 24px;
-            border-radius: 20px;
-            text-align: center;
-            border: 1px solid var(--border);
-            position: relative;
-            overflow: hidden;
-            animation: fadeInUp 0.8s ease-out 0.1s backwards;
-        }
-
-        .streak-display::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
-            animation: shimmer 3s infinite;
+            margin-bottom: 20px;
         }
 
         .streak-number {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 72px;
-            font-weight: bold;
-            color: var(--success);
-            margin: 16px 0;
-            text-shadow: 0 0 30px var(--accent-glow);
-            animation: pulseGlow 3s ease-in-out infinite;
-            position: relative;
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
 
         .streak-label {
-            color: var(--text-secondary);
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 1px;
+            font-size: 1.2rem;
             text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            margin-top: 8px;
         }
 
-        .week-selector {
-            display: flex;
-            gap: 10px;
+        .streak-goal {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .streak-goal p {
+            margin: 5px 0;
+            font-size: 1rem;
+        }
+
+        .streak-subtext {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .card {
+            background-color: var(--surface);
+            border-radius: 12px;
             padding: 20px;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
         }
-
-        .week-selector::-webkit-scrollbar {
+        
+        h2, h3 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(139, 126, 158, 0.2);
+            margin: 5px;
+        }
+        
+        button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 126, 158, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button.secondary {
+            background-color: var(--text-secondary);
+        }
+        
+        button.danger {
+            background-color: var(--danger);
+        }
+        
+        input, select, textarea {
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            width: 100%;
+            margin-bottom: 12px;
+            transition: border-color 0.3s ease;
+            background-color: var(--surface);
+            color: var(--text-primary);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .view {
             display: none;
         }
-
-        .week-btn {
-            flex-shrink: 0;
-            padding: 14px 24px;
-            background: var(--bg-card);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            border-radius: 50px;
+        
+        .view.active {
+            display: block;
+        }
+        
+        .workout-item, .exercise-item {
+            padding: 15px;
+            margin: 10px 0;
+            background-color: var(--background);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
             cursor: pointer;
-            font-size: 14px;
-            font-weight: 600;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
+            transition: all 0.3s ease;
         }
-
-        .week-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: var(--gradient-2);
-            opacity: 0;
-            transition: opacity 0.3s;
+        
+        .workout-item:hover, .exercise-item:hover {
+            background-color: var(--border);
+            transform: translateX(5px);
         }
-
-        .week-btn span {
-            position: relative;
-            z-index: 1;
-        }
-
-        .week-btn:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-        }
-
-        .week-btn.active {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: var(--bg-primary);
-            box-shadow: 0 4px 20px var(--accent-glow);
-        }
-
-        .week-btn.active::before {
-            opacity: 0;
-        }
-
-        .workout-grid {
-            padding: 0 20px;
+        
+        .set-entry {
             display: grid;
-            gap: 20px;
-            animation: fadeInUp 0.8s ease-out 0.3s backwards;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
         }
-
-        .workout-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 24px;
-            padding: 0;
-            border: 1px solid var(--border);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            overflow: hidden;
-            position: relative;
+        
+        .set-entry input {
+            margin-bottom: 0;
         }
-
-        .workout-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent), rgba(0, 100, 255, 0.8));
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .workout-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(255, 255, 255, 0.15);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        }
-
-        .workout-card.completed::before {
-            opacity: 1;
-        }
-
-        .workout-card.completed {
-            border-color: rgba(0, 255, 136, 0.3);
-            background: linear-gradient(135deg, rgba(30, 30, 30, 0.6) 0%, rgba(0, 255, 136, 0.05) 100%);
-        }
-
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding: 24px 24px 16px 24px;
-        }
-
-        .day-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 24px;
-            letter-spacing: 1px;
-            color: var(--accent);
-            margin-bottom: 4px;
-        }
-
-        .day-subtitle {
-            font-size: 12px;
-            color: var(--text-secondary);
-            font-weight: 400;
-            letter-spacing: 0.5px;
-        }
-
-        .completion-check {
-            width: 28px;
-            height: 28px;
-            cursor: pointer;
-            accent-color: var(--success);
-            transition: transform 0.2s;
-        }
-
-        .completion-check:hover {
-            transform: scale(1.1);
-        }
-
+        
         .video-section {
-            padding: 0 24px 24px 24px;
+            margin-top: 20px;
         }
-
-        .video-label {
-            font-size: 11px;
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-
+        
         .video-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
         }
-
+        
         .video-card {
-            position: relative;
-            border-radius: 12px;
+            background-color: var(--surface);
+            border-radius: 8px;
             overflow: hidden;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             border: 1px solid var(--border);
-            background: var(--bg-secondary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-
+        
         .video-card:hover {
-            transform: scale(1.03);
-            border-color: var(--accent);
-            box-shadow: 0 8px 30px rgba(0, 255, 136, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(139, 126, 158, 0.2);
         }
-
-        .video-card:active {
-            transform: scale(0.98);
-        }
-
-        .video-thumbnail {
+        
+        .video-card iframe {
             width: 100%;
-            aspect-ratio: 16/9;
-            object-fit: cover;
-            display: block;
-            background: linear-gradient(135deg, #1a1a2e 0%, #2a2a3e 100%);
+            height: 200px;
         }
-
-        .video-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
+        
+        .video-info {
             padding: 12px;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
         }
-
-        .video-duration {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .video-play-icon {
-            width: 32px;
-            height: 32px;
-            background: var(--accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            color: var(--bg-primary);
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .video-card:hover .video-play-icon {
-            opacity: 1;
-        }
-
-        .video-title {
-            font-size: 11px;
-            font-weight: 600;
-            color: white;
-            position: absolute;
-            bottom: 8px;
-            left: 8px;
-            right: 8px;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
-        }
-
-        .weight-inputs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            padding: 20px 24px 0 24px;
-            border-top: 1px solid var(--border);
-        }
-
-        .weight-input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .weight-input-group label {
-            font-size: 10px;
-            color: var(--text-secondary);
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .weight-input-group input {
-            padding: 12px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border);
-            border-radius: 12px;
+        
+        .video-info h4 {
             color: var(--text-primary);
-            font-size: 16px;
-            font-weight: 600;
-            text-align: center;
-            transition: all 0.3s;
-            font-family: 'Bebas Neue', sans-serif;
-            letter-spacing: 1px;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
         }
-
-        .weight-input-group input:focus {
-            outline: none;
-            border-color: var(--accent);
-            background: rgba(0, 255, 136, 0.05);
-            box-shadow: 0 0 0 3px var(--accent-glow);
-        }
-
-        .bio-focus {
-            margin: 16px 24px 24px 24px;
-            padding: 16px;
-            background: rgba(0, 255, 136, 0.05);
-            border-radius: 12px;
-            font-size: 12px;
+        
+        .video-info p {
             color: var(--text-secondary);
-            border-left: 3px solid var(--accent);
-            line-height: 1.6;
+            font-size: 0.8rem;
         }
-
-        .bio-focus strong {
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        .progression-section {
-            margin: 24px 20px;
-            padding: 24px;
-            background: var(--bg-card);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            animation: fadeInUp 0.8s ease-out 0.4s backwards;
-        }
-
-        .section-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 24px;
-            font-weight: normal;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-            color: var(--accent);
-        }
-
-        .progression-table {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            border-radius: 12px;
-            scrollbar-width: thin;
-            scrollbar-color: var(--accent) var(--bg-secondary);
-        }
-
-        .progression-table::-webkit-scrollbar {
-            height: 6px;
-        }
-
-        .progression-table::-webkit-scrollbar-track {
-            background: var(--bg-secondary);
-            border-radius: 3px;
-        }
-
-        .progression-table::-webkit-scrollbar-thumb {
-            background: var(--accent);
-            border-radius: 3px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 12px;
-        }
-
-        th {
-            background: rgba(0, 255, 136, 0.1);
-            padding: 14px 12px;
-            text-align: left;
-            font-weight: 600;
-            color: var(--accent);
-            border-bottom: 2px solid var(--accent);
-            font-size: 11px;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        td {
-            padding: 14px 12px;
-            border-bottom: 1px solid var(--border);
-            color: var(--text-secondary);
-            font-weight: 400;
-        }
-
-        tr:hover {
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        .rules-section {
-            margin: 24px 20px;
-            padding: 24px;
-            background: var(--bg-card);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--warning);
-            animation: fadeInUp 0.8s ease-out 0.5s backwards;
-        }
-
-        .rules-section h3 {
-            color: var(--warning);
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 20px;
-            letter-spacing: 1px;
-            margin-bottom: 16px;
-            font-weight: normal;
-        }
-
-        .rules-section ul {
-            margin-left: 20px;
-            color: var(--text-secondary);
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        .rules-section li {
-            margin: 10px 0;
-        }
-
-        .rules-section p {
-            line-height: 1.8;
-        }
-
-        .action-buttons {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(20, 20, 20, 0.95);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding: 16px 20px;
-            display: flex;
-            gap: 12px;
-            border-top: 1px solid var(--border);
-            z-index: 99;
-        }
-
-        .action-btn {
-            flex: 1;
-            padding: 16px;
-            background: var(--bg-card);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border);
-            color: var(--text-primary);
-            border-radius: 16px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            letter-spacing: 0.5px;
-        }
-
-        .action-btn:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        .action-btn:active {
-            transform: translateY(0);
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            padding: 20px;
-            overflow-y: auto;
-        }
-
-        .modal.active {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: fadeInUp 0.3s ease-out;
-        }
-
-        .modal-content {
-            background: var(--bg-card);
-            backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 32px;
-            max-width: 500px;
-            width: 100%;
-            border: 1px solid var(--border);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-        }
-
-        .modal-close {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border);
-            color: var(--text-primary);
-            font-size: 24px;
-            cursor: pointer;
-            padding: 8px;
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-close:hover {
-            background: rgba(255, 0, 0, 0.1);
-            border-color: rgba(255, 0, 0, 0.3);
-        }
-
-        .install-instructions {
-            color: var(--text-secondary);
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        .install-instructions h4 {
-            color: var(--accent);
-            margin: 20px 0 12px 0;
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 18px;
-            letter-spacing: 1px;
-        }
-
-        .install-instructions ol {
-            margin-left: 20px;
-        }
-
-        .install-instructions li {
-            margin: 10px 0;
-        }
-
-        textarea {
-            width: 100%;
-            min-height: 200px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            color: var(--text-primary);
-            padding: 16px;
-            font-family: 'Courier New', monospace;
-            font-size: 11px;
-            margin: 16px 0;
-            resize: vertical;
-            transition: all 0.3s;
-        }
-
-        textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-glow);
-        }
-
-        .modal-btn {
-            width: 100%;
-            padding: 16px;
-            background: var(--accent);
-            color: var(--bg-primary);
-            border: none;
-            border-radius: 16px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .modal-btn:hover {
-            background: var(--accent-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px var(--accent-glow);
-        }
-
-        .modal-btn:active {
-            transform: translateY(0);
-        }
-
-        .collapsible-header {
-            cursor: pointer;
-            user-select: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.3s;
-            padding: 4px 0;
-        }
-
-        .collapsible-header:hover {
-            color: var(--accent);
-        }
-
-        .collapsible-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .collapsible-content.expanded {
-            max-height: 3000px;
-        }
-
-        .toggle-icon {
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            color: var(--accent);
-            font-size: 16px;
-        }
-
-        .toggle-icon.rotated {
-            transform: rotate(180deg);
-        }
-
-        @media (max-width: 480px) {
-            .video-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .header h1 {
-                font-size: 36px;
+        
+        @media (max-width: 600px) {
+            .app-header h1 {
+                font-size: 2rem;
             }
             
             .streak-number {
-                font-size: 64px;
+                font-size: 3rem;
             }
-        }
-
-        @media (min-width: 768px) {
-            .workout-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .header h1 {
-                font-size: 52px;
+            
+            .set-entry {
+                grid-template-columns: 1fr;
             }
             
             .video-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .workout-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-
-            body {
-                max-width: 1400px;
-                margin: 0 auto;
-            }
-            
-            .video-grid {
-                grid-template-columns: repeat(4, 1fr);
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>💪 One-Tap Workout</h1>
-        <p>Open → Tap → Train. No thinking required.</p>
-    </div>
-
-    <div class="streak-display">
-        <div class="streak-label">Current Streak</div>
-        <div class="streak-number" id="streakNumber">0</div>
-        <div class="streak-label">consecutive days</div>
-    </div>
-
-    <div class="week-selector" id="weekSelector"></div>
-
-    <div class="workout-grid" id="workoutGrid"></div>
-
-    <div class="progression-section">
-        <div class="collapsible-header" onclick="toggleSection('progression')">
-            <h2 class="section-title">📊 8-Week Progression Guide</h2>
-            <span class="toggle-icon" id="progressionIcon">▼</span>
+    <div class="container">
+        <div class="app-header">
+            <h1>💪 SetStreak</h1>
+            <p class="tagline">Track workouts. Build streaks. Flex progress.</p>
         </div>
-        <div class="collapsible-content" id="progressionContent">
-            <div class="progression-table">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Week</th>
-                            <th>Push/Pull</th>
-                            <th>Lower</th>
-                            <th>Volume</th>
-                            <th>Conditioning</th>
-                            <th>Body Adaptation</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>6 kg</td>
-                            <td>8 kg</td>
-                            <td>6 kg</td>
-                            <td>5 kg</td>
-                            <td>Nervous system learning patterns</td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>6–7 kg</td>
-                            <td>9–10 kg</td>
-                            <td>6 kg</td>
-                            <td>5 kg</td>
-                            <td>Improved coordination, blood flow</td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>7 kg</td>
-                            <td>10–11 kg</td>
-                            <td>6–7 kg</td>
-                            <td>5–6 kg</td>
-                            <td>Muscle fiber recruitment increases</td>
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td>7–8 kg</td>
-                            <td>11–12 kg</td>
-                            <td>7 kg</td>
-                            <td>6 kg</td>
-                            <td>Early hypertrophy visible</td>
-                        </tr>
-                        <tr>
-                            <td>5</td>
-                            <td>HOLD</td>
-                            <td>HOLD</td>
-                            <td>HOLD</td>
-                            <td>HOLD</td>
-                            <td>Tendons & connective tissue catch up</td>
-                        </tr>
-                        <tr>
-                            <td>6</td>
-                            <td>8 kg</td>
-                            <td>12–13 kg</td>
-                            <td>7–8 kg</td>
-                            <td>6 kg</td>
-                            <td>Strength + density phase</td>
-                        </tr>
-                        <tr>
-                            <td>7</td>
-                            <td>8–9 kg</td>
-                            <td>13–14 kg</td>
-                            <td>8 kg</td>
-                            <td>6–7 kg</td>
-                            <td>Muscles tolerate higher tension</td>
-                        </tr>
-                        <tr>
-                            <td>8</td>
-                            <td>HOLD</td>
-                            <td>HOLD</td>
-                            <td>HOLD</td>
-                            <td>HOLD</td>
-                            <td>Consolidation & recovery</td>
-                        </tr>
-                    </tbody>
-                </table>
+
+        <div class="streak-card">
+            <div class="streak-display">
+                <div class="streak-number" id="streakNumber">0</div>
+                <div class="streak-label">Day Streak</div>
+            </div>
+            <div class="streak-goal">
+                <p>Your goal: <strong id="goalText">Workout 5x per week</strong></p>
+                <p class="streak-subtext" id="weekProgress">This week: 0/5 complete</p>
             </div>
         </div>
-    </div>
 
-    <div class="rules-section">
-        <div class="collapsible-header" onclick="toggleSection('rules')">
-            <h3>⚠️ Progression Rules</h3>
-            <span class="toggle-icon" id="rulesIcon">▼</span>
-        </div>
-        <div class="collapsible-content" id="rulesContent">
-            <p style="margin-bottom: 12px; color: var(--text-primary);">Increase weight ONLY when:</p>
-            <ul>
-                <li>Last reps are slow but controlled</li>
-                <li>No joint irritation the next day</li>
-                <li>Breathing is challenged, not chaotic</li>
-            </ul>
-            <p style="margin: 16px 0 12px 0; color: var(--text-primary);">Hold weight when:</p>
-            <ul>
-                <li>Form degrades</li>
-                <li>Joints feel hot or unstable</li>
-                <li>Fatigue carries into the next session</li>
-            </ul>
-            <p style="margin-top: 16px; color: var(--warning); font-weight: 600;">Remember: muscle adapts faster than tendons. Patience = longevity.</p>
-        </div>
-    </div>
-
-    <div class="action-buttons">
-        <button class="action-btn" onclick="openModal('exportModal')">💾 Backup</button>
-        <button class="action-btn" onclick="openModal('importModal')">📥 Restore</button>
-        <button class="action-btn" onclick="openModal('installModal')">📱 Install</button>
-    </div>
-
-    <!-- Modals -->
-    <div id="installModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="section-title">Install to Home Screen</h2>
-                <button class="modal-close" onclick="closeModal('installModal')">×</button>
+        <!-- Home View -->
+        <div id="homeView" class="view active">
+            <div class="card">
+                <h2>My Workouts</h2>
+                <button onclick="showView('createWorkoutView')">Create New Workout</button>
+                <div id="workoutList"></div>
             </div>
-            <div class="install-instructions">
-                <h4>📱 iOS (Safari):</h4>
-                <ol>
-                    <li>Tap the Share button (square with arrow)</li>
-                    <li>Scroll down and tap "Add to Home Screen"</li>
-                    <li>Tap "Add" in the top right</li>
-                </ol>
-                <h4>📱 Android (Chrome):</h4>
-                <ol>
-                    <li>Tap the three dots menu (⋮)</li>
-                    <li>Tap "Add to Home screen"</li>
-                    <li>Tap "Add"</li>
-                </ol>
-                <h4>💻 Desktop:</h4>
-                <ol>
-                    <li>Bookmark this page (Ctrl/Cmd + D)</li>
-                    <li>Or use your browser's "Install App" option</li>
-                </ol>
+            
+            <div class="card video-section">
+                <h2>Today's Recommended Workouts</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 15px;">Choose a workout that fits your situation</p>
+                <div class="video-grid" id="videoRecommendations"></div>
             </div>
         </div>
-    </div>
 
-    <div id="exportModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="section-title">Backup Your Data</h2>
-                <button class="modal-close" onclick="closeModal('exportModal')">×</button>
+        <!-- Create Workout View -->
+        <div id="createWorkoutView" class="view">
+            <div class="card">
+                <h2>Create New Workout</h2>
+                <input type="text" id="workoutName" placeholder="Workout name (e.g., Upper Body Day)">
+                <select id="workoutType">
+                    <option value="">Select workout type</option>
+                    <option value="upper">Upper Body</option>
+                    <option value="lower">Lower Body</option>
+                    <option value="full">Full Body</option>
+                    <option value="core">Core</option>
+                    <option value="cardio">Cardio</option>
+                </select>
+                <textarea id="workoutNotes" placeholder="Notes (optional)" rows="3"></textarea>
+                <button onclick="createWorkout()">Create Workout</button>
+                <button class="secondary" onclick="showView('homeView')">Cancel</button>
             </div>
-            <p style="color: var(--text-secondary); margin-bottom: 12px;">Copy this text and save it somewhere safe:</p>
-            <textarea id="exportData" readonly></textarea>
-            <button class="modal-btn" onclick="copyExport()">📋 Copy to Clipboard</button>
         </div>
-    </div>
 
-    <div id="importModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="section-title">Restore Your Data</h2>
-                <button class="modal-close" onclick="closeModal('importModal')">×</button>
+        <!-- Workout Detail View -->
+        <div id="workoutDetailView" class="view">
+            <div class="card">
+                <h2 id="workoutTitle"></h2>
+                <p id="workoutNotes" style="color: var(--text-secondary); margin-bottom: 15px;"></p>
+                <button onclick="showView('addExerciseView')">Add Exercise</button>
+                <button class="secondary" onclick="showView('homeView')">Back to Home</button>
+                <button class="danger" onclick="deleteWorkout()">Delete Workout</button>
+                <div id="exerciseList"></div>
             </div>
-            <p style="color: var(--text-secondary); margin-bottom: 12px;">Paste your backup data below:</p>
-            <textarea id="importData" placeholder="Paste your backup data here..."></textarea>
-            <button class="modal-btn" onclick="importData()">📥 Restore Data</button>
+        </div>
+
+        <!-- Add Exercise View -->
+        <div id="addExerciseView" class="view">
+            <div class="card">
+                <h2>Add Exercise</h2>
+                <input type="text" id="exerciseName" placeholder="Exercise name (e.g., Bench Press)">
+                <button onclick="addExercise()">Add Exercise</button>
+                <button class="secondary" onclick="showView('workoutDetailView')">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Exercise Detail View -->
+        <div id="exerciseDetailView" class="view">
+            <div class="card">
+                <h2 id="exerciseTitle"></h2>
+                <h3>Log Sets</h3>
+                <div id="setsList"></div>
+                <div class="set-entry">
+                    <input type="number" id="weight" placeholder="Weight">
+                    <input type="number" id="reps" placeholder="Reps">
+                    <input type="number" id="rir" placeholder="RIR">
+                    <button onclick="addSet()">Add Set</button>
+                </div>
+                <button class="secondary" onclick="showView('workoutDetailView')">Back to Workout</button>
+                <button class="danger" onclick="deleteExercise()">Delete Exercise</button>
+            </div>
         </div>
     </div>
 
     <script>
-        // Workout data structure
-        const workoutData = {
-            days: [
-                {
-                    id: 1,
-                    title: "DAY 1 – UPPER PUSH",
-                    subtitle: "Chest / Shoulders / Triceps",
-                    defaultWeight: "6–8 kg",
-                    bioFocus: "Mechanical tension → muscle thickening",
-                    videos: [
-                        { label: "35 Min Full", duration: "35 min", url: "https://youtu.be/x5qulwJMq1E?si=NNsvjcfU71QoIZPL" },
-                        { label: "25 Min Quick", duration: "25 min", url: "https://youtu.be/RWgdQVRkz2c?si=jqsVbaXXIonxLsqz" },
-                        { label: "20 Min No Eq", duration: "20 min", url: "https://youtu.be/0Yx_qbbzM0c?si=gp7jKpEIn5i6RFtF" },
-                        { label: "30 Min Push/Pull", duration: "30 min", url: "https://youtu.be/5WQi3tTxnXU?si=jloxaG-GyzK3wFWt" }
-                    ]
-                },
-                {
-                    id: 2,
-                    title: "DAY 2 – UPPER PULL",
-                    subtitle: "Back / Biceps / Core",
-                    defaultWeight: "6–8 kg",
-                    bioFocus: "Posture, spinal stability, upper-body density",
-                    videos: [
-                        { label: "30 Min Push/Pull", duration: "30 min", url: "https://youtu.be/5WQi3tTxnXU?si=jloxaG-GyzK3wFWt" },
-                        { label: "30 Min Upper", duration: "30 min", url: "https://youtu.be/x5qulwJMq1E?si=Dq5k4qRpVVHyuAVM" },
-                        { label: "20 Min Pull", duration: "20 min", url: "https://youtu.be/ARJPbBNLMG0?si=HzUGXPMr0oaXKgXn" },
-                        { label: "30 Min Total", duration: "30 min", url: "https://www.youtube.com/watch?v=fJQmoPKvjTg" }
-                    ]
-                },
-                {
-                    id: 3,
-                    title: "DAY 3 – LOWER BODY",
-                    subtitle: "Legs & Glutes",
-                    defaultWeight: "8–12 kg",
-                    bioFocus: "Systemic hormone response, fat-loss support",
-                    videos: [
-                        { label: "30 Min EMOM", duration: "30 min", url: "https://youtu.be/cg8mzSgYAoY?si=HjZt3cFAtlAtiI_c" },
-                        { label: "30 Min Tabata", duration: "30 min", url: "https://youtu.be/yyasWsuZ-W8?si=05sfvcZ-26nUjtD-" },
-                        { label: "30 Min Supersets", duration: "30 min", url: "https://youtu.be/APscGdFh5rU?si=VWpE2l1wi3jcm5hF" },
-                        { label: "30 Min No Eq", duration: "30 min", url: "https://youtu.be/MjPVPDBJ94A?si=4X8OTaAGAWgFTDZI" }
-                    ]
-                },
-                {
-                    id: 4,
-                    title: "DAY 4 – UPPER HYPERTROPHY",
-                    subtitle: "Volume Day",
-                    defaultWeight: "6–7 kg",
-                    bioFocus: "Blood volume, capillary growth, muscle fullness",
-                    videos: [
-                        { label: "30 Min Arms/Abs", duration: "30 min", url: "https://youtu.be/N_gu3D0GoFo?si=FmU6yaH7QjfJ_HIo" },
-                        { label: "30 Min Total Upper", duration: "30 min", url: "https://youtu.be/fJQmoPKvjTg?si=261MWiLFsyMYWVaD" },
-                        { label: "30 Min Arms/Should", duration: "30 min", url: "https://youtu.be/UbCR6Rwr348?si=MKtQwDxtvnSXgP18" },
-                        { label: "30 Min No Eq", duration: "30 min", url: "https://youtu.be/aq6uN_bMEEE?si=qjpZj5ebRNpYfkb-" }
-                    ]
-                },
-                {
-                    id: 5,
-                    title: "DAY 5 – METABOLIC + CORE",
-                    subtitle: "Conditioning",
-                    defaultWeight: "5–6 kg",
-                    bioFocus: "Fat mobilisation, cardiovascular efficiency",
-                    videos: [
-                        { label: "30 Min Core", duration: "30 min", url: "https://www.youtube.com/watch?v=n8UU10ho8Ps" },
-                        { label: "30 Min Advanced", duration: "30 min", url: "https://www.youtube.com/watch?v=4sUGg9mcMGU" },
-                        { label: "30 Min No Repeat", duration: "30 min", url: "https://youtu.be/dhCwHlL32Jw?si=Uilmh4-t0YvNUUrB" },
-                        { label: "30 Min Metabolic", duration: "30 min", url: "https://youtu.be/nWS5hqQkDYI?si=37IhRsjLTeKANeTe" }
-                    ]
-                }
+        let workouts = JSON.parse(localStorage.getItem('workouts')) || [];
+        let currentWorkoutId = null;
+        let currentExerciseId = null;
+
+        const videoDatabase = {
+            upper: [
+                { id: 'dQw4w9WgXcQ', title: 'Upper Body - Dumbbells', type: 'Equipment-based' },
+                { id: 'dQw4w9WgXcQ', title: 'Upper Body - Bodyweight', type: 'No equipment' },
+                { id: 'dQw4w9WgXcQ', title: 'Upper Body - Travel', type: 'Minimal space' },
+                { id: 'dQw4w9WgXcQ', title: 'Upper Body - Quick', type: 'Time crunch' }
+            ],
+            lower: [
+                { id: 'dQw4w9WgXcQ', title: 'Lower Body - Dumbbells', type: 'Equipment-based' },
+                { id: 'dQw4w9WgXcQ', title: 'Lower Body - Bodyweight', type: 'No equipment' },
+                { id: 'dQw4w9WgXcQ', title: 'Lower Body - Travel', type: 'Minimal space' },
+                { id: 'dQw4w9WgXcQ', title: 'Lower Body - Quick', type: 'Time crunch' }
+            ],
+            full: [
+                { id: 'dQw4w9WgXcQ', title: 'Full Body - Dumbbells', type: 'Equipment-based' },
+                { id: 'dQw4w9WgXcQ', title: 'Full Body - Bodyweight', type: 'No equipment' },
+                { id: 'dQw4w9WgXcQ', title: 'Full Body - Travel', type: 'Minimal space' },
+                { id: 'dQw4w9WgXcQ', title: 'Full Body - Quick', type: 'Time crunch' }
+            ],
+            core: [
+                { id: 'dQw4w9WgXcQ', title: 'Core - Equipment', type: 'Equipment-based' },
+                { id: 'dQw4w9WgXcQ', title: 'Core - Bodyweight', type: 'No equipment' },
+                { id: 'dQw4w9WgXcQ', title: 'Core - Travel', type: 'Minimal space' },
+                { id: 'dQw4w9WgXcQ', title: 'Core - Quick', type: 'Time crunch' }
+            ],
+            cardio: [
+                { id: 'dQw4w9WgXcQ', title: 'Cardio - HIIT', type: 'High intensity' },
+                { id: 'dQw4w9WgXcQ', title: 'Cardio - Low Impact', type: 'Joint-friendly' },
+                { id: 'dQw4w9WgXcQ', title: 'Cardio - Travel', type: 'Minimal space' },
+                { id: 'dQw4w9WgXcQ', title: 'Cardio - Quick', type: 'Time crunch' }
             ]
         };
 
-        // Extract YouTube video ID from URL
-        function getYouTubeId(url) {
-            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-            const match = url.match(regExp);
-            return (match && match[2].length === 11) ? match[2] : null;
-        }
-
-        // Get YouTube thumbnail URL
-        function getYouTubeThumbnail(url) {
-            const videoId = getYouTubeId(url);
-            return videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : '';
-        }
-
-        // State management
-        let currentWeek = 1;
-        let workoutState = {};
-
-        // Initialize app
-        function init() {
-            loadState();
-            renderWeekSelector();
-            renderWorkouts();
-            updateStreak();
-        }
-
-        // Load state from localStorage
-        function loadState() {
-            const saved = localStorage.getItem('workoutState');
-            if (saved) {
-                workoutState = JSON.parse(saved);
-            } else {
-                // Initialize default state
-                for (let week = 1; week <= 8; week++) {
-                    for (let day = 1; day <= 5; day++) {
-                        const key = `w${week}d${day}`;
-                        workoutState[key] = {
-                            completed: false,
-                            date: null,
-                            plannedWeight: null,
-                            usedWeight: null
-                        };
-                    }
-                }
-                saveState();
-            }
-        }
-
-        // Save state to localStorage
-        function saveState() {
-            localStorage.setItem('workoutState', JSON.stringify(workoutState));
-            updateStreak();
-        }
-
-        // Render week selector
-        function renderWeekSelector() {
-            const selector = document.getElementById('weekSelector');
-            selector.innerHTML = '';
-            for (let i = 1; i <= 8; i++) {
-                const btn = document.createElement('button');
-                btn.className = 'week-btn' + (i === currentWeek ? ' active' : '');
-                btn.innerHTML = `<span>Week ${i}</span>`;
-                btn.onclick = () => selectWeek(i);
-                selector.appendChild(btn);
-            }
-        }
-
-        // Select week
-        function selectWeek(week) {
-            currentWeek = week;
-            renderWeekSelector();
-            renderWorkouts();
-        }
-
-        // Render workout cards
-        function renderWorkouts() {
-            const grid = document.getElementById('workoutGrid');
-            grid.innerHTML = '';
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
             
-            workoutData.days.forEach(day => {
-                const key = `w${currentWeek}d${day.id}`;
-                const state = workoutState[key];
-                
-                const card = document.createElement('div');
-                card.className = 'workout-card' + (state.completed ? ' completed' : '');
-                
-                const videoCardsHTML = day.videos.map(video => {
-                    const thumbnailUrl = getYouTubeThumbnail(video.url);
-                    return `
-                        <a href="${video.url}" 
-                           target="_blank" 
-                           class="video-card"
-                           onclick="trackVideoClick('${key}')">
-                            <img src="${thumbnailUrl}" 
-                                 alt="${video.label}"
-                                 class="video-thumbnail"
-                                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 180%22%3E%3Crect fill=%22%231a1a2e%22 width=%22320%22 height=%22180%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2300ff88%22 font-family=%22sans-serif%22 font-size=%2216%22%3E${video.label}%3C/text%3E%3C/svg%3E'">
-                            <div class="video-play-icon">▶</div>
-                            <div class="video-title">${video.label}</div>
-                        </a>
-                    `;
-                }).join('');
-                
-                card.innerHTML = `
-                    <div class="card-header">
-                        <div>
-                            <div class="day-title">${day.title}</div>
-                            <div class="day-subtitle">${day.subtitle}</div>
-                        </div>
-                        <input type="checkbox" 
-                               class="completion-check" 
-                               ${state.completed ? 'checked' : ''}
-                               onchange="toggleCompletion('${key}')">
+            if (viewId === 'homeView') {
+                renderWorkoutList();
+                renderVideoRecommendations();
+            } else if (viewId === 'workoutDetailView') {
+                renderWorkoutDetail();
+            } else if (viewId === 'exerciseDetailView') {
+                renderExerciseDetail();
+            }
+        }
+
+        function renderVideoRecommendations() {
+            const container = document.getElementById('videoRecommendations');
+            const today = new Date().getDay();
+            const workoutTypes = ['upper', 'lower', 'full', 'core', 'cardio'];
+            const todayType = workoutTypes[today % workoutTypes.length];
+            const videos = videoDatabase[todayType] || videoDatabase.full;
+            
+            container.innerHTML = videos.map(video => `
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/${video.id}" frameborder="0" allowfullscreen></iframe>
+                    <div class="video-info">
+                        <h4>${video.title}</h4>
+                        <p>${video.type}</p>
                     </div>
-                    
-                    <div class="video-section">
-                        <div class="video-label">CHOOSE YOUR WORKOUT:</div>
-                        <div class="video-grid">
-                            ${videoCardsHTML}
-                        </div>
-                    </div>
-                    
-                    <div class="weight-inputs">
-                        <div class="weight-input-group">
-                            <label>Planned Weight (kg)</label>
-                            <input type="number" 
-                                   step="0.5" 
-                                   placeholder="${day.defaultWeight}"
-                                   value="${state.plannedWeight || ''}"
-                                   onchange="updateWeight('${key}', 'planned', this.value)">
-                        </div>
-                        <div class="weight-input-group">
-                            <label>Used Weight (kg)</label>
-                            <input type="number" 
-                                   step="0.5" 
-                                   placeholder="${day.defaultWeight}"
-                                   value="${state.usedWeight || ''}"
-                                   onchange="updateWeight('${key}', 'used', this.value)">
-                        </div>
-                    </div>
-                    
-                    <div class="bio-focus">
-                        🧬 <strong>Bio Focus:</strong> ${day.bioFocus}
-                    </div>
-                `;
-                
-                grid.appendChild(card);
+                </div>
+            `).join('');
+        }
+
+        function createWorkout() {
+            const name = document.getElementById('workoutName').value;
+            const type = document.getElementById('workoutType').value;
+            const notes = document.getElementById('workoutNotes').value;
+            
+            if (!name || !type) {
+                alert('Please enter workout name and type');
+                return;
+            }
+            
+            const workout = {
+                id: Date.now(),
+                name,
+                type,
+                notes,
+                exercises: [],
+                createdAt: new Date().toISOString()
+            };
+            
+            workouts.push(workout);
+            saveWorkouts();
+            
+            document.getElementById('workoutName').value = '';
+            document.getElementById('workoutType').value = '';
+            document.getElementById('workoutNotes').value = '';
+            
+            showView('homeView');
+        }
+
+        function renderWorkoutList() {
+            const container = document.getElementById('workoutList');
+            if (workouts.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary); padding: 20px 0;">No workouts yet. Create your first one!</p>';
+                return;
+            }
+            
+            container.innerHTML = workouts.map(workout => `
+                <div class="workout-item" onclick="viewWorkout(${workout.id})">
+                    <h3>${workout.name}</h3>
+                    <p style="color: var(--text-secondary);">${workout.type.toUpperCase()} • ${workout.exercises.length} exercises</p>
+                </div>
+            `).join('');
+        }
+
+        function viewWorkout(id) {
+            currentWorkoutId = id;
+            showView('workoutDetailView');
+        }
+
+        function renderWorkoutDetail() {
+            const workout = workouts.find(w => w.id === currentWorkoutId);
+            if (!workout) return;
+            
+            document.getElementById('workoutTitle').textContent = workout.name;
+            document.getElementById('workoutNotes').textContent = workout.notes || 'No notes';
+            
+            const container = document.getElementById('exerciseList');
+            if (workout.exercises.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary); padding: 20px 0;">No exercises yet. Add your first one!</p>';
+                return;
+            }
+            
+            container.innerHTML = workout.exercises.map(exercise => `
+                <div class="exercise-item" onclick="viewExercise(${exercise.id})">
+                    <h3>${exercise.name}</h3>
+                    <p style="color: var(--text-secondary);">${exercise.sets.length} sets logged</p>
+                </div>
+            `).join('');
+        }
+
+        function addExercise() {
+            const name = document.getElementById('exerciseName').value;
+            if (!name) {
+                alert('Please enter exercise name');
+                return;
+            }
+            
+            const workout = workouts.find(w => w.id === currentWorkoutId);
+            const exercise = {
+                id: Date.now(),
+                name,
+                sets: []
+            };
+            
+            workout.exercises.push(exercise);
+            saveWorkouts();
+            
+            document.getElementById('exerciseName').value = '';
+            showView('workoutDetailView');
+        }
+
+        function viewExercise(id) {
+            currentExerciseId = id;
+            showView('exerciseDetailView');
+        }
+
+        function renderExerciseDetail() {
+            const workout = workouts.find(w => w.id === currentWorkoutId);
+            const exercise = workout.exercises.find(e => e.id === currentExerciseId);
+            if (!exercise) return;
+            
+            document.getElementById('exerciseTitle').textContent = exercise.name;
+            
+            const container = document.getElementById('setsList');
+            if (exercise.sets.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary);">No sets logged yet</p>';
+                return;
+            }
+            
+            container.innerHTML = exercise.sets.map((set, index) => `
+                <div class="set-entry">
+                    <span>Set ${index + 1}</span>
+                    <span>${set.weight} kg</span>
+                    <span>${set.reps} reps</span>
+                    <span>RIR ${set.rir}</span>
+                </div>
+            `).join('');
+        }
+
+        function addSet() {
+            const weight = document.getElementById('weight').value;
+            const reps = document.getElementById('reps').value;
+            const rir = document.getElementById('rir').value;
+            
+            if (!weight || !reps || !rir) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const workout = workouts.find(w => w.id === currentWorkoutId);
+            const exercise = workout.exercises.find(e => e.id === currentExerciseId);
+            
+            exercise.sets.push({
+                weight: parseFloat(weight),
+                reps: parseInt(reps),
+                rir: parseInt(rir),
+                timestamp: new Date().toISOString()
             });
-        }
-
-        // Toggle workout completion
-        function toggleCompletion(key) {
-            workoutState[key].completed = !workoutState[key].completed;
-            if (workoutState[key].completed) {
-                workoutState[key].date = new Date().toISOString().split('T')[0];
-            } else {
-                workoutState[key].date = null;
-            }
-            saveState();
-            renderWorkouts();
-        }
-
-        // Track video click (marks as started)
-        function trackVideoClick(key) {
-            // Optional: auto-check when video is clicked
-            // Uncomment if you want this behavior:
-            // if (!workoutState[key].completed) {
-            //     workoutState[key].completed = true;
-            //     workoutState[key].date = new Date().toISOString().split('T')[0];
-            //     saveState();
-            //     renderWorkouts();
-            // }
-        }
-
-        // Update weight
-        function updateWeight(key, type, value) {
-            if (type === 'planned') {
-                workoutState[key].plannedWeight = value ? parseFloat(value) : null;
-            } else {
-                workoutState[key].usedWeight = value ? parseFloat(value) : null;
-            }
-            saveState();
-        }
-
-        // Calculate streak
-        function updateStreak() {
-            const today = new Date().toISOString().split('T')[0];
-            let streak = 0;
-            let currentDate = new Date();
             
-            // Count backwards from today
-            while (true) {
-                const dateStr = currentDate.toISOString().split('T')[0];
-                const dayCompleted = Object.values(workoutState).some(day => 
-                    day.completed && day.date === dateStr
-                );
-                
-                if (dayCompleted) {
-                    streak++;
-                    currentDate.setDate(currentDate.getDate() - 1);
-                } else {
-                    break;
-                }
-                
-                // Safety limit
-                if (streak > 365) break;
-            }
+            saveWorkouts();
             
-            document.getElementById('streakNumber').textContent = streak;
+            document.getElementById('weight').value = '';
+            document.getElementById('reps').value = '';
+            document.getElementById('rir').value = '';
+            
+            renderExerciseDetail();
         }
 
-        // Toggle collapsible sections
-        function toggleSection(sectionId) {
-            const content = document.getElementById(sectionId + 'Content');
-            const icon = document.getElementById(sectionId + 'Icon');
-            content.classList.toggle('expanded');
-            icon.classList.toggle('rotated');
-        }
-
-        // Modal functions
-        function openModal(modalId) {
-            if (modalId === 'exportModal') {
-                document.getElementById('exportData').value = JSON.stringify(workoutState, null, 2);
-            }
-            document.getElementById(modalId).classList.add('active');
-        }
-
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.remove('active');
-        }
-
-        function copyExport() {
-            const textarea = document.getElementById('exportData');
-            textarea.select();
-            document.execCommand('copy');
-            alert('✓ Backup copied to clipboard!');
-        }
-
-        function importData() {
-            const data = document.getElementById('importData').value;
-            try {
-                const imported = JSON.parse(data);
-                workoutState = imported;
-                saveState();
-                renderWorkouts();
-                closeModal('importModal');
-                alert('✓ Data restored successfully!');
-            } catch (e) {
-                alert('⚠️ Invalid data format. Please check your backup.');
+        function deleteWorkout() {
+            if (confirm('Are you sure you want to delete this workout?')) {
+                workouts = workouts.filter(w => w.id !== currentWorkoutId);
+                saveWorkouts();
+                showView('homeView');
             }
         }
 
-        // Close modals on background click
-        document.querySelectorAll('.modal').forEach(modal => {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    closeModal(modal.id);
-                }
-            });
-        });
-
-        // Initialize app on load
-        init();
-
-        // Register service worker for PWA
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('data:text/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24oZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3Blbignd29ya291dC12MScpLnRoZW4oZnVuY3Rpb24oY2FjaGUpIHsKICAgICAgcmV0dXJuIGNhY2hlLmFkZEFsbChbJy8nXSk7CiAgICB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uKGV2ZW50KSB7CiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbihyZXNwb25zZSkgewogICAgICByZXR1cm4gcmVzcG9uc2UgfHwgZmV0Y2goZXZlbnQucmVxdWVzdCk7CiAgICB9KQogICk7Cn0pOw==');
+        function deleteExercise() {
+            if (confirm('Are you sure you want to delete this exercise?')) {
+                const workout = workouts.find(w => w.id === currentWorkoutId);
+                workout.exercises = workout.exercises.filter(e => e.id !== currentExerciseId);
+                saveWorkouts();
+                showView('workoutDetailView');
+            }
         }
+
+        function saveWorkouts() {
+            localStorage.setItem('workouts', JSON.stringify(workouts));
+        }
+
+        // Initialize
+        renderWorkoutList();
+        renderVideoRecommendations();
     </script>
 </body>
 </html>
